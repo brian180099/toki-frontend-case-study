@@ -4,6 +4,25 @@
 
 TOKI는 팀원이 선택한 ChatGPT 업무 대화를 분석해 재작업이 생긴 이유를 돌아보고, 개선 프롬프트를 다음 업무에 활용할 수 있게 돕는 서비스다. 나는 팀원과 팀장의 화면을 구축하고 백엔드 API를 연결했다. 통합 과정에서 발견한 문제 세 가지를 수정 전후로 정리했다. [프런트엔드 구현 PR](https://github.com/likelion-1team/FE/pull/1)
 
+## 서비스 화면과 데모
+
+**[TOKI 데모 체험하기](https://likelion-1team-fe.vercel.app/demo)** · 로그인 없이 샘플 대화를 불러와 분석 결과와 피드백을 확인할 수 있습니다. 아래 화면과 대시보드 수치는 데모용 샘플입니다.
+
+![TOKI 팀 성과 대시보드. 성공 업무당 토큰, 본인 확인 성공률, 오류 수정 재작업률과 주간 추이를 보여준다.](assets/screenshots/team-dashboard.png)
+
+<details>
+<summary>분석 결과와 피드백 화면 보기</summary>
+
+**분석 결과** · 일부 대화만 분석됐을 때 성공·실패 건수와 실패 이유를 표시합니다.
+
+![TOKI 부분 완료 화면. 선택한 대화 두 건 중 한 건은 성공하고 한 건은 시간 초과로 실패했다.](assets/screenshots/analysis-partial.png)
+
+**프롬프트 피드백** · 기존 프롬프트와 개선안, 문제의 근거가 된 대화 내용을 함께 보여줍니다.
+
+![TOKI 피드백 상세 화면. 개선 전후 프롬프트와 문제가 발생한 대화가 강조되어 있다.](assets/screenshots/prompt-feedback.png)
+
+</details>
+
 ## 프로젝트 소스
 
 - **FE (`fe/`)** — React·TypeScript 프런트엔드. [개인 포크의 `main`](https://github.com/brian180099/TOKI-FE/tree/main) · [팀 원본](https://github.com/likelion-1team/FE)
