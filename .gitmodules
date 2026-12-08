@@ -1,0 +1,8 @@
+[submodule "fe"]
+	path = fe
+	url = https://github.com/brian180099/TOKI-FE.git
+	branch = main
+[submodule "be"]
+	path = be
+	url = https://github.com/brian180099/TOKI-BE.git
+	branch = main

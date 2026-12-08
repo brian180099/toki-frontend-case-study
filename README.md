@@ -4,6 +4,18 @@
 
 TOKI는 팀원이 선택한 ChatGPT 업무 대화를 분석해 재작업이 생긴 이유를 돌아보고, 개선 프롬프트를 다음 업무에 활용할 수 있게 돕는 서비스다. 나는 팀원과 팀장의 화면을 구축하고 백엔드 API를 연결했다. 통합 과정에서 발견한 문제 세 가지를 수정 전후로 정리했다. [프런트엔드 구현 PR](https://github.com/likelion-1team/FE/pull/1)
 
+## 프로젝트 소스
+
+- **FE (`fe/`)** — React·TypeScript 프런트엔드. [개인 포크의 `main`](https://github.com/brian180099/TOKI-FE/tree/main) · [팀 원본](https://github.com/likelion-1team/FE)
+- **BE (`be/`)** — Spring Boot 백엔드. [개인 포크의 `main`](https://github.com/brian180099/TOKI-BE/tree/main) · [팀 원본](https://github.com/likelion-1team/BE)
+- **OpenAI 실측 토큰 비교 화면** — [FE 시연 브랜치](https://github.com/brian180099/TOKI-FE/tree/codex/cost-roi-demo)에서 볼 수 있습니다. 비교 API는 BE `main`에 포함됩니다.
+
+두 폴더는 팀 개발 이력을 보존하는 개인 포크에 연결되어 있습니다. 이 저장소와 FE·BE 소스를 함께 받으려면 아래 명령을 실행하세요.
+
+```sh
+git clone --recurse-submodules https://github.com/brian180099/toki-frontend-case-study.git
+```
+
 ## 1. 업로드와 분석 완료를 구분했다
 
 **AS-IS** · 분석 API가 바뀌면서 업로드 상태의 `CONSUMED`는 후보 대화 선택이 확정됐다는 뜻으로 쓰였다. 이 값을 분석 완료로 보여주면 아직 처리 중인 대화도 완료처럼 보인다. 여러 대화를 한 번에 분석할 때 일부만 실패하면 어떤 피드백을 열 수 있는지도 알기 어려웠다.
